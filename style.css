@@ -1,0 +1,140 @@
+/* Light mode gradient (lime-600 to cyan-500) */
+body {
+  background: linear-gradient(135deg, hsl(142, 59%, 85%) 0%, hsl(173, 63%, 83%) 100%) !important;
+  transition: background 0.5s ease;
+}
+
+/* Dark mode gradient (true black) */
+.dark body {
+  background: linear-gradient(135deg, #000000 0%, #111111 100%) !important;
+}
+
+/* Enhanced rainbow border for dark mode */
+.rainbow-border {
+  padding: 8px;
+  border-radius: 50%;
+  animation: rainbow-glow 7s linear infinite;
+}
+
+.dark .rainbow-border {
+  animation: dark-glow 7s linear infinite;
+}
+
+
+
+@keyframes rainbow-glow {
+  0% { box-shadow: 0 0 15px rgba(4, 212, 244, 0.8); }
+  25% { box-shadow: 0 0 20px rgba(9, 248, 96, 0.8); }
+  50% { box-shadow: 0 0 25px rgba(198, 5, 232, 0.8); }
+  75% { box-shadow: 0 0 20px rgba(243, 78, 108, 0.8); }
+  100% { box-shadow: 0 0 15px rgba(9, 20, 218, 0.8); }
+}
+
+@keyframes dark-glow {
+  0% { box-shadow: 0 0 10px rgba(59, 130, 246, 0.8); }
+  25% { box-shadow: 0 0 15px rgba(168, 85, 247, 0.8); }
+  50% { box-shadow: 0 0 20px rgba(236, 72, 153, 0.8); }
+  75% { box-shadow: 0 0 15px rgba(245, 158, 11, 0.8); }
+  100% { box-shadow: 0 0 10px rgba(59, 130, 246, 0.8); }
+}
+
+/* Custom Cursor Trail */
+#cursorTrail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.cursor-dot {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: #22d3ee;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, background 0.3s ease;
+  box-shadow: 0 0 15px rgba(34, 211, 238, 0.8);
+}
+
+.cursor-dot.hover {
+  width: 40px;
+  height: 40px;
+  background: rgba(34, 211, 238, 0.2);
+  box-shadow: 0 0 25px rgba(34, 211, 238, 0.6);
+}
+
+/* Dark mode adjustment */
+.dark .cursor-dot {
+  background: #a78bfa;
+  box-shadow: 0 0 20px rgba(167, 139, 250, 0.9);
+}
+
+.dark cursor-dot.hover {
+  background: rgba(167, 139, 250, 0.2);
+  box-shadow: 0 0 30px rgba(167, 139, 250, 0.7);
+}
+
+/* Smooth transitions */
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Custom scrollbar for dark mode */
+.dark ::-webkit-scrollbar {
+  width: 8px;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #444;
+}
+
+/* Force full black in certain elements */
+.dark .full-black {
+  background-color: #000 !important;
+  border-color: #222 !important;
+}
+
+/* Text contrast in dark mode */
+.dark {
+  --tw-text-opacity: 1;
+  color: rgba(229, 231, 235, var(--tw-text-opacity));
+}
+
+/* Navbar in dark mode */
+.dark nav {
+  background-color: rgba(0, 0, 0, 0.7) !important;
+  backdrop-filter: blur(10px);
+}
+
+/* Ensure animations work */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin 8s linear infinite;
+}
+
+/* Fix for Safari rendering */
+svg {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+

@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhay Portfolio</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Dark mode config -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+    };
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="overflow-x-hidden bg-gradient-to-tr from-green-300 to-cyan-500 dark:bg-black">
+<canvas id="cursorTrail"></canvas>
+  <!-- Navbar -->
+  <nav class="w-full fixed top-0 left-0 px-4 sm:px-6 md:px-8 py-2 sm:py-3 flex items-center justify-between z-50
+  bg-white/10 backdrop-blur-md dark:bg-white/5 transition-all duration-300">
+    <img src="img/mylogo.png" alt="Abhay" class="w-16 h-12 sm:w-16 cursor-pointer" />
+      
+  <ul class="hidden md:flex flex-row items-center gap-5 text-base px-6 py-2 rounded-full text-black dark:text-white">
+  <li><a href="#top" class="hover:underline">Home</a></li>
+  <li><a href="#about" class="hover:underline">About me</a></li>
+  <li><a href="#education" class="hover:underline">Education</a></li>
+  <li><a href="#services" class="hover:underline">Services</a></li>
+  <li><a href="#projects" class="hover:underline">Projects</a></li>
+  <li><a href="#contact" class="hover:underline">Contact</a></li>
+</ul>
+
+    <div class="flex items-center gap-3">
+     <button onclick="toggletheme()" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+      <i class="fas fa-moon text-gray-700 dark:hidden text-lg"></i>
+      <i class="fas fa-sun hidden dark:inline-block text-yellow-400 text-lg"></i>
+      </button>
+      <a href="#contact" class="hidden lg:flex px-6 py-2 border rounded-full border-black items-center gap-2 text-black dark:text-white">
+        Contact <i class="fas fa-phone w-3 text-black dark:text-white"></i>
+      </a>
+      <button class="block md:hidden p-2" onclick="openMenu()">
+       <i class="fas fa-bars text-2xl text-black dark:text-white"></i>
+       </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+<!-- Cool Mobile Menu with Background Hover Magic -->
+<ul id="sidemenu" class="fixed top-0 right-0 w-72 h-screen z-50 
+                        bg-gradient-to-b from-purple-600 to-blue-700 
+                        text-white px-10 py-24 flex flex-col gap-8 
+                        translate-x-full transition-all duration-500 
+                        overflow-hidden">
+  
+  <!-- Close Button -->
+  <div class="absolute top-6 right-6 cursor-pointer z-10" onclick="closeMenu()">
+    <i class="fas fa-times text-3xl hover:rotate-90 transition-transform duration-300"></i>
+  </div>
+
+  <!-- Menu Items with Awesome Hover Effect -->
+  <li class="menu-item group">
+    <a href="#top" onclick="closeMenu()" class="block text-2xl font-medium relative z-10">
+      Home
+    </a>
+  </li>
+  <li class="menu-item group">
+    <a href="#about" onclick="closeMenu()" class="block text-2xl font-medium relative z-10">
+      About Me
+    </a>
+  </li>
+  <li class="menu-item group">
+    <a href="#education" onclick="closeMenu()" class="block text-2xl font-medium relative z-10">
+      Education
+    </a>
+  </li>
+  <li class="menu-item group">
+    <a href="#services" onclick="closeMenu()" class="block text-2xl font-medium relative z-10">
+      Services
+    </a>
+  </li>
+  <li class="menu-item group">
+    <a href="#projects" onclick="closeMenu()" class="block text-2xl font-medium relative z-10">
+      Projects
+    </a>
+  </li>
+  <li class="menu-item group">
+    <a href="#contact" onclick="closeMenu()" class="block text-3xl font-bold text-cyan-300 relative z-10 
+               drop-shadow-lg">
+      Contact
+    </a>
+  </li>
+
+  <!-- Magic Background Layers (Hidden by default) -->
+  <div class="absolute inset-0 opacity-0 pointer-events-none transition-opacity duration-700 
+              bg-gradient-to-r from-pink-500/40 via-purple-500/40 to-cyan-500/40 blur-3xl 
+              scale-150" id="bgEffect1"></div>
+  <div class="absolute inset-0 opacity-0 pointer-events-none transition-opacity duration-700 
+              bg-gradient-to-br from-yellow-400/30 via-pink-500/30 to-indigo-600/30 blur-2xl 
+              scale-125" id="bgEffect2"></div>
+</ul>
+  <!-- Header Section -->
+  <div id="top" class="w-11/12 max-w-3xl mx-auto h-screen flex flex-col justify-center items-center text-center pt-20 gap-4 text-black dark:text-white">
+    <div class="rainbow-border">
+      <img src="img/abhay2.png" alt="Profile Image" class="w-40 h-40 sm:w-45 sm:h-45 rounded-full object-cover" />
+    </div>
+    <h3 class="text-xl sm:text-2xl md:text-3xl flex items-center gap-2">
+      Hi! I'm Abhay <img src="img/hand.png" alt="hand" class="w-5" />
+    </h3>
+    <p class="text-base sm:text-lg max-w-xl px-2">
+      I'm an MCA student passionate about web development, UI/UX design, and building meaningful digital experiences.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 mt-6">
+      <a href="#contact" class="px-8 py-2 bg-gradient-to-r from-cyan-400 to-blue-700 border border-black rounded-full flex items-center gap-2 text-black dark:text-white">
+        Contact Me <img src="img/contact.png" class="w-4 h-4" />
+      </a>
+      <a href="img\Abhay-J-Padmashali-resume.pdf" download class="px-8 py-2 bg-gradient-to-r from-cyan-400 to-blue-700 border border-black rounded-full flex items-center gap-2 text-black dark:text-white">
+        My Resume <img src="img/download.png" class="w-4 h-4" />
+      </a>
+    </div>
+  </div>
+
+  <!-- About Section -->
+  <div id="about" class="w-full px-[8%] py-10">
+    <h4 class="text-center mb-2 text-lg">Introduction</h4>
+    <h2 class="text-center text-5xl">About me</h2>
+    <div class="flex w-full flex-col lg:flex-row items-center gap-10 my-10">
+  <div class="relative w-40 h-40 sm:w-60 sm:h-60 mx-auto">
+  <!-- Light mode border -->
+  <svg class="absolute top-0 left-0 w-full h-full animate-spin-slow dark:hidden" viewBox="0 0 100 100" fill="none">
+    <circle cx="50" cy="50" r="48"
+            stroke="url(#light-gradient)"
+            stroke-width="2.5"
+            stroke-dasharray="15,8"
+            stroke-linecap="round" />
+    <defs>
+      <linearGradient id="light-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#22d3ee" /> <!-- cyan-400 -->
+        <stop offset="100%" stop-color="##22d3ee" /> <!-- lime-400 -->
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Dark mode border -->
+  <svg class="absolute top-0 left-0 w-full h-full animate-spin-slow hidden dark:block" viewBox="0 0 100 100" fill="none">
+    <circle cx="50" cy="50" r="48"
+            stroke="url(#dark-gradient)"
+            stroke-width="2.5"
+            stroke-dasharray="15,8"
+            stroke-linecap="round" />
+    <defs>
+      <linearGradient id="dark-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#8b5cf6" /> <!-- sky-500 -->
+        <stop offset="100%" stop-color="#8b5cf6" /> <!-- violet-500 -->
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Profile Image -->
+  <img src="img/Abhay2.0.png" alt="about"
+       class="w-full h-full rounded-full object-cover object-top relative z-10" />
+</div>
+
+      <div class="flex-1">
+        <p class="mb-10 max-w-2xl text-xl sm:text-xl">
+          I am Abhay, an MCA student with a passion for web development and UI/UX design. I love creating digital experiences that are not only functional but also visually appealing. My journey in tech has been driven by curiosity and a desire to learn continuously.
+        </p>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 w-full">
+          <li class="border border-black  dark:border-white rounded-xl p-5 cursor-pointer hover:bg-[#34d9f2] hover:-translate-y-1 duration-500 hover:shadow-[4px_4px_0_#000] dark:shadow-white">
+            <i class="fas fa-code text-6xl text-black dark:text-white"></i>
+            <h3 class="my-4 font-semibold text-black  dark:text-white">Languages</h3>
+            <p class="text-sm text-black  dark:text-white">HTML, CSS, JavaScript, Python, Java, C, C++</p>
+          </li>
+          <li class="border border-black  dark:border-white rounded-xl p-5 cursor-pointer hover:bg-[#34d9f2] hover:-translate-y-1 duration-500 hover:shadow-[4px_4px_0_#000] dark:shadow-white">
+            <i class="fas fa-graduation-cap text-6xl text-black dark:text-white"></i>
+            <h3 class="my-4 font-semibold text-black  dark:text-white">Education</h3>
+            <p class="text-sm text-black  dark:text-white">Master of Computer Applications</p>
+          </li>
+          <li class="border border-black dark:border-white rounded-xl p-5 cursor-pointer hover:bg-[#34d9f2] hover:-translate-y-1 duration-500 hover:shadow-[4px_4px_0_#000] dark:shadow-white">
+            <i class="fas fa-folder-open text-6xl text-black  dark:text-white"></i>
+            <h3 class="my-4 font-semibold text-black  dark:text-white">Projects</h3>
+            <p class="text-sm text-black dark:text-white">5+ Completed Projects</p>
+          </li>
+        </ul>
+        <h4 class="my-6 text-black dark:text-white">Tools I Use</h4>
+        <ul class="flex flex-wrap items-center gap-4">
+          <li class="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-900  dark:border-white rounded-lg cursor-pointer hover:-translate-y-1 duration-500"><img src="img/vscode.png" class="w-6" /></li>
+          <li class="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-900  dark:border-white  rounded-lg cursor-pointer hover:-translate-y-1 duration-500"><img src="img/html.png" class="w-6" /></li>
+          <li class="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-900  dark:border-white rounded-lg cursor-pointer hover:-translate-y-1 duration-500"><img src="img/css.png" class="w-6" /></li>
+          <li class="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-900  dark:border-white rounded-lg cursor-pointer hover:-translate-y-1 duration-500"><img src="img/react.png" class="w-6" /></li>
+          <li class="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-900  dark:border-white rounded-lg cursor-pointer hover:-translate-y-1 duration-500"><img src="img/mysql.png" class="w-6" /></li>
+          <li class="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-900  dark:border-white rounded-lg cursor-pointer hover:-translate-y-1 duration-500"><img src="img/java.png" class="w-6" /></li>
+          <li class="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-900  dark:border-white rounded-lg cursor-pointer hover:-translate-y-1 duration-500"><img src="img/python.png" class="w-6" /></li>
+          <li class="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-900  dark:border-white rounded-lg cursor-pointer hover:-translate-y-1 duration-500"><img src="img/js.png" class="w-6" /></li>
+          <li class="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-900  dark:border-white rounded-lg cursor-pointer hover:-translate-y-1 duration-500"><img src="img/figma.png" class="w-6" /></li>
+          <li class="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-900  dark:border-white rounded-lg cursor-pointer hover:-translate-y-1 duration-500"><img src="img/androidstudio.png" class="w-6" /></li>
+
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Education Section - Mobile View Fix -->
+<div id="education" class="w-full px-[8%] py-10 bg-white/20 dark:bg-black/20">
+  <h4 class="text-center mb-2 text-lg">My Journey</h4>
+  <h2 class="text-center text-5xl">Education</h2>
+  
+  <div class="relative mt-16">
+    <!-- Timeline line - Mobile left-aligned -->
+    <div class="absolute left-6 md:left-1/2 w-1 h-full bg-cyan-500 md:transform md:-translate-x-1/2"></div>
+    
+    <!-- Timeline items -->
+    <div class="space-y-16">
+      <!-- Education Item 1 -->
+      <div class="relative flex w-full">
+        <!-- Desktop view -->
+        <div class="hidden md:flex items-center justify-center w-1/2 pr-8">
+          <div class="w-full text-right">
+            <h3 class="text-2xl font-bold">Master of Computer Applications</h3>
+            <p class="text-lg">Manipal Academy of Higher Education</p>
+            <p class="text-gray-600 dark:text-gray-400">2024 - 2026</p>
+          </div>
+        </div>
+        
+        <!-- Timeline dot - Mobile left-aligned -->
+       <div class="absolute left-6 md:left-1/2 w-5 h-5 bg-cyan-500 rounded-full transform -translate-x-1/2 -translate-y-1/2 top-1/2"></div>
+
+        
+        <!-- Desktop view -->
+        <div class="hidden md:flex items-center justify-start w-1/2 pl-8">
+          <div class="w-full">
+            <p>Specialized in Web Development and Software Engineering. Completed projects in full-stack development and UI/UX design.</p>
+          </div>
+        </div>
+        
+        <!-- Mobile view -->
+        <div class="md:hidden w-full pl-12">
+          <h3 class="text-xl font-bold">Master of Computer Applications</h3>
+          <p class="text-gray-600 dark:text-gray-400">2024 - 2026</p>
+          <p class="mt-2">Specialized in Web Development and Software Engineering.</p>
+        </div>
+      </div>
+      
+      <!-- Education Item 2 -->
+      <div class="relative flex w-full">
+        <!-- Desktop view -->
+        <div class="hidden md:flex items-center justify-center w-1/2 pr-8">
+          <div class="w-full text-right">
+            <h3 class="text-2xl font-bold">Bachelor of Computer Applications</h3>
+            <p class="text-lg">Mangalore University</p>
+            <p class="text-gray-600 dark:text-gray-400">2020 - 2023</p>
+          </div>
+        </div>
+        
+        <!-- Timeline dot - Mobile left-aligned -->
+        <div class="absolute left-6 md:left-1/2 w-5 h-5 bg-cyan-500 rounded-full transform -translate-x-1/2 -translate-y-1/2 top-1/2"></div>
+
+        
+        <!-- Desktop view -->
+        <div class="hidden md:flex items-center justify-start w-1/2 pl-8">
+          <div class="w-full">
+            <p>Majored in Computer Science. Developed foundational programming skills and completed coursework in data structures and algorithms.</p>
+          </div>
+        </div>
+        
+        <!-- Mobile view -->
+        <div class="md:hidden w-full pl-12">
+          <h3 class="text-xl font-bold">Bachelor of Computer Applications</h3>
+          <p class="text-gray-600 dark:text-gray-400">2020 - 2023</p>
+          <p class="mt-2">Majored in Computer Science with focus on programming fundamentals.</p>
+        </div>
+      </div>
+      
+      <!-- Education Item 3 -->
+      <div class="relative flex w-full">
+        <!-- Desktop view -->
+        <div class="hidden md:flex items-center justify-center w-1/2 pr-8">
+          <div class="w-full text-right">
+            <h3 class="text-2xl font-bold">Pre-University Course</h3>
+            <p class="text-lg">Shree Narayana Guru, Mulki</p>
+            <p class="text-gray-600 dark:text-gray-400">2018 - 2020</p>
+          </div>
+        </div>
+        
+        <!-- Timeline dot - Mobile left-aligned -->
+        <div class="absolute left-6 md:left-1/2 w-5 h-5 bg-cyan-500 rounded-full transform -translate-x-1/2 -translate-y-1/2 top-1/2"></div>
+
+        
+        <!-- Desktop view -->
+        <div class="hidden md:flex items-center justify-start w-1/2 pl-8">
+          <div class="w-full">
+            <p>Completed with focus on Business Studies & Commerce. Developed initial interest in Accounting.</p>
+          </div>
+        </div>
+        
+        <!-- Mobile view -->
+        <div class="md:hidden w-full pl-12">
+          <h3 class="text-xl font-bold">Pre-University Course</h3>
+          <p class="text-gray-600 dark:text-gray-400">2018 - 2020</p>
+          <p class="mt-2">Commerce stream with focus on Business Studies and Accounting.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- Services Section -->
+  <div id="services" class="w-full px-[8%] py-10">
+    <h4 class="text-center mb-2 text-lg">What I Offer</h4>
+    <h2 class="text-center text-5xl">Services</h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
+      <!-- Service 1 -->
+      <div class="border border-black  dark:border-white rounded-xl p-6 hover:bg-gradient-to-br from-cyan-200 to-lime-200 dark:hover:from-cyan-900 dark:hover:to-lime-900 transition-all duration-500 hover:-translate-y-2">
+        <div class="w-16 h-16 bg-cyan-500 rounded-full flex items-center justify-center mb-4">
+          <i class="fas fa-terminal text-2xl text-white"></i>
+        </div>
+        <h3 class="text-2xl font-bold mb-3">Web Development</h3>
+        <p class="text-gray-700 dark:text-gray-300">Building responsive, modern websites and web applications using the latest technologies like React, Tailwind CSS, and Node.js.</p>
+      </div>
+      
+      <!-- Service 2 -->
+      <div class="border border-black  dark:border-white rounded-xl p-6 hover:bg-gradient-to-br from-cyan-200 to-lime-200 dark:hover:from-cyan-900 dark:hover:to-lime-900 transition-all duration-500 hover:-translate-y-2">
+        <div class="w-16 h-16 bg-lime-500 rounded-full flex items-center justify-center mb-4">
+          <i class="fas fa-paint-brush text-2xl text-white"></i>
+        </div>
+        <h3 class="text-2xl font-bold mb-3">UI/UX Design</h3>
+        <p class="text-gray-700 dark:text-gray-300">Creating intuitive and beautiful user interfaces with a focus on user experience principles and modern design trends.</p>
+      </div>
+      
+      <!-- Service 3 -->
+      <div class="border border-black  dark:border-white rounded-xl p-6 hover:bg-gradient-to-br from-cyan-200 to-lime-200 dark:hover:from-cyan-900 dark:hover:to-lime-900 transition-all duration-500 hover:-translate-y-2">
+        <div class="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center mb-4">
+          <i class="fas fa-tablet-alt text-2xl text-white"></i>
+        </div>
+        <h3 class="text-2xl font-bold mb-3">Responsive Design</h3>
+        <p class="text-gray-700 dark:text-gray-300">Ensuring your website looks and works perfectly on all devices from desktop to mobile with responsive design techniques.</p>
+      </div>
+
+      <!-- Service 4 -->
+       <div class="border border-black  dark:border-white rounded-xl p-6 hover:bg-gradient-to-br from-cyan-200 to-lime-200 dark:hover:from-cyan-900 dark:hover:to-lime-900 transition-all duration-500 hover:-translate-y-2">
+        <div class="w-16 h-16 bg-purple-300 rounded-full flex items-center justify-center mb-4">
+          <i class="fas fa-code text-2xl text-white"></i>
+        </div>
+        <h3 class="text-2xl font-bold mb-3">Fontend Development</h3>
+        <p class="text-gray-700 dark:text-gray-300">Building modern, responsive, and fast-loading websites using HTML, CSS, JavaScript, and Tailwind CSS. I create clean, interactive user interfaces with smooth animations and pixel-perfect designs that look great on phones, tablets, and desktops.</p>
+      </div> 
+      
+      <!-- Service 5 -->
+       <div class="border border-black  dark:border-white rounded-xl p-6 hover:bg-gradient-to-br from-cyan-200 to-lime-200 dark:hover:from-cyan-900 dark:hover:to-lime-900 transition-all duration-500 hover:-translate-y-2">
+        <div class="w-16 h-16 bg-pink-300 rounded-full flex items-center justify-center mb-4">
+          <i class="fas fa-database text-2xl text-white"></i>
+        </div>
+        <h3 class="text-2xl font-bold mb-3">Backend Development</h3>
+        <p class="text-gray-700 dark:text-gray-300">Developing secure and efficient server-side applications using PHP, MySQL, and XAMPP. I design and manage databases, handle user authentication, forms, file uploads, and build full backend systems for websites and admin panels.</p>
+      </div>
+      
+      <!-- Service 6 -->
+       <div class="border border-black dark:border-white rounded-xl p-6 hover:bg-gradient-to-br from-cyan-200 to-lime-200 dark:hover:from-cyan-900 dark:hover:to-lime-900 transition-all duration-500 hover:-translate-y-2">
+        <div class="w-16 h-16 bg-blue-400 rounded-full flex items-center justify-center mb-4">
+          <i class="fas fa-mobile text-2xl text-white"></i>
+        </div>
+        <h3 class="text-2xl font-bold mb-3">Mobile App Development</h3>
+        <p class="text-gray-700 dark:text-gray-300">Creating native Android applications using Android Studio, Java, and XML. From beautiful UI designs to full functionality — I build fast, reliable mobile apps that work smoothly on all Android devices.</p>
+      </div> 
+    </div>
+  </div> 
+
+  <!-- Projects Section -->
+  <div id="projects" class="w-full px-[8%] py-10 bg-white/20 dark:bg-black/20">
+    <h4 class="text-center mb-2 text-lg">My Work</h4>
+    <h2 class="text-center text-5xl">Projects</h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16" id="projectsGrid">
+      <!-- Project 1 -->
+      <div class="border border-black  dark:border-white rounded-xl overflow-hidden hover:-translate-y-2 transition-transform duration-300">
+        <div class="h-48 bg-gradient-to-r from-cyan-400 to-blue-500 relative overflow-hidden">
+          <img src="img/bookplaza.png" alt="Project 1" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
+            <a href="https://github.com/abhiAbhayj/bookplaza" class="px-4 py-2 bg-white text-black rounded-full">View Details</a>
+          </div>
+        </div>
+        <div class="p-6">
+          <h3 class="text-2xl font-bold mb-2">BookPlaza</h3>
+          <p class="text-gray-700 dark:text-gray-300 mb-4">Developed a dynamic book e-commerce platform using HTML, CSS, and PHP with features like book search, resale listings, and user reviews.Streamlined the buying/selling process for used books and enhanced user interaction.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 bg-cyan-100 dark:bg-cyan-900 rounded-full text-sm">HTML</span>
+            <span class="px-3 py-1 bg-cyan-100 dark:bg-cyan-900 rounded-full text-sm">CSS</span>
+            <span class="px-3 py-1 bg-cyan-100 dark:bg-cyan-900 rounded-full text-sm">PHP</span>
+            <span class="px-3 py-1 bg-cyan-100 dark:bg-cyan-900 rounded-full text-sm">XAMP</span>
+
+          </div>
+        </div>
+      </div>
+      
+      <!-- Project 2 -->
+      <div class="border border-black  dark:border-white rounded-xl overflow-hidden hover:-translate-y-2 transition-transform duration-300">
+        <div class="h-48 bg-gradient-to-r from-purple-400 to-pink-500 relative overflow-hidden">
+          <img src="img/movieticket.png" alt="Project 2" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
+            <a href="https://github.com/abhiAbhayj/MovieTicketBookingSystem" class="px-4 py-2 bg-white text-black rounded-full">View Details</a>
+          </div>
+        </div>
+        <div class="p-6">
+          <h3 class="text-2xl font-bold mb-2">Movie Ticket Booking</h3>
+          <p class="text-gray-700 dark:text-gray-300 mb-4">Built a Java Swing-based desktop application integrated with MySǫL to enable real-time seat selection, multi-theater support, and secure payment flow.Designed a user-friendly interface to simulate real-world movie ticket booking.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 bg-cyan-100 dark:bg-cyan-900 rounded-full text-sm">Java</span>
+            <span class="px-3 py-1 bg-cyan-100 dark:bg-cyan-900 rounded-full text-sm">MySQL</span>
+            <span class="px-3 py-1 bg-cyan-100 dark:bg-cyan-900 rounded-full text-sm">XML</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Project 3 -->
+      <div class="border border-black  dark:border-white rounded-xl overflow-hidden hover:-translate-y-2 transition-transform duration-300">
+        <div class="h-48 bg-gradient-to-r from-orange-400 to-red-500 relative overflow-hidden">
+          <img src="img/portfolio.png" alt="Project 3" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
+            <a href="#" class="px-4 py-2 bg-white text-black rounded-full">View Details</a>
+          </div>
+        </div>
+        <div class="p-6">
+          <h3 class="text-2xl font-bold mb-2">Portfolio Website</h3>
+          <p class="text-gray-700 dark:text-gray-300 mb-4">Designed and deployed a personal portfolio using HTML, CSS, and JavaScript to display skills, projects, and contact details with a downloadable resume.Implemented responsive design and smooth navigation to enhance user experience.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 bg-cyan-100 dark:bg-cyan-900 rounded-full text-sm">HTML/CSS</span>
+            <span class="px-3 py-1 bg-cyan-100 dark:bg-cyan-900 rounded-full text-sm">JavaScript</span>
+            <span class="px-3 py-1 bg-cyan-100 dark:bg-cyan-900 rounded-full text-sm">TailwindCSS</span>
+          </div>
+        </div>
+      </div>
+<!-- Project 4 (Hidden by default) -->
+  <div class="project-card hidden opacity-0 translate-y-10 transition-all duration-700" id="extraProject">
+    <div class="border border-black dark:border-white rounded-xl overflow-hidden hover:-translate-y-2 transition-transform duration-300">
+      <div class="h-48 bg-gradient-to-r from-purple-400 to-pink-500 relative overflow-hidden">
+        <img src="img/bookmgt.png" alt="Library Book Management" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
+          <a href="https://github.com/abhiAbhayj/Bookmgt" target="_blank" class="px-4 py-2 bg-white text-black rounded-full">View Details</a>
+        </div>
+      </div>
+      <div class="p-6">
+        <h3 class="text-2xl font-bold mb-2">Library Book Management</h3>
+        <p class="text-gray-700 dark:text-gray-300 mb-4">A complete library system with admin panel to add, issue, and track books using PHP and MySQL.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1 bg-cyan-100 dark:bg-cyan-900 rounded-full text-sm">HTML</span>
+          <span class="px-3 py-1 bg-cyan-100 dark:bg-cyan-900 rounded-full text-sm">CSS</span>
+          <span class="px-3 py-1 bg-cyan-100 dark:bg-cyan-900 rounded-full text-sm">PHP</span>
+          <span class="px-3 py-1 bg-cyan-100 dark:bg-cyan-900 rounded-full text-sm">MySQL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+<!-- Project 5 – Hidden -->
+  <div class="project-card hidden opacity-0 translate-y-10 transition-all duration-700">
+    <div class="border border-black dark:border-white rounded-xl overflow-hidden 
+                hover:-translate-y-2 transition-transform duration-300 h-full flex flex-col">
+      <div class="h-48 bg-gradient-to-r from-teal-400 to-blue-600 relative overflow-hidden flex-shrink-0">
+        <img src="img/weatherapp.png" alt="Weather App" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
+          <a href="https://abhiabhayj.github.io/weather-app/" target="_blank" 
+             class="px-4 py-2 bg-white text-black rounded-full font-medium">View Details</a>
+        </div>
+      </div>
+      <div class="p-6 flex-1 flex flex-col">
+        <h3 class="text-2xl font-bold mb-2">Weather App</h3>
+        <p class="text-gray-700 dark:text-gray-300 mb-4 flex-1">
+          A sleek, responsive weather app built with HTML, CSS, and JavaScript that fetches real-time weather data for any city using the OpenWeatherMap API.
+        </p>
+        <div class="flex flex-wrap gap-2 mt-auto">
+          <span class="px-3 py-1 bg-cyan-100 dark:bg-cyan-900 rounded-full text-sm">HTML</span>
+          <span class="px-3 py-1 bg-cyan-100 dark:bg-cyan-900 rounded-full text-sm">CSS</span>
+          <span class="px-3 py-1 bg-cyan-100 dark:bg-cyan-900 rounded-full text-sm">JavaScript</span>
+          <span class="px-3 py-1 bg-cyan-100 dark:bg-cyan-900 rounded-full text-sm">API</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Add more hidden projects like this if you want -->
+</div>
+
+<!-- View All Button -->
+<div class="text-center mt-12">
+  <button id="viewAllBtn" class="px-8 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 text-white rounded-full inline-flex items-center gap-2 hover:shadow-lg transition-all duration-300">
+    View All Projects <i class="fas fa-arrow-down"></i>
+  </button>
+</div>
+
+<!-- Certificates Section -->
+<div id="certificates" class="w-full px-[8%] py-10">
+  <h4 class="text-center mb-2 text-lg">My Achievements</h4>
+  <h2 class="text-center text-5xl">Certificates</h2>
+  
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
+    
+    <!-- Certificate 1 -->
+    <div class="border border-black dark:border-white rounded-xl p-6 hover:shadow-xl transition-shadow duration-300">
+      <!-- Clickable Certificate Image -->
+      <a href="https://www.coursera.org/account/accomplishments/verify/IXGID5NAY1F8" target="_blank">
+        <div class="h-40 bg-gray-100 rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+          <img src="img\reactbasiccert.png" alt="React Basics" class="object-contain h-full w-full hover:scale-105 transition-transform duration-300">
+        </div>
+      </a>
+      <h3 class="text-xl font-bold mb-2">React Basics</h3>
+      <p class="text-gray-700 dark:text-gray-300 mb-4">Learned the fundamentals of React for building dynamic and component-based web applications.</p>
+      <a href="https://www.coursera.org/account/accomplishments/verify/IXGID5NAY1F8" target="_blank" class="text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-1">
+        View Certificate <i class="fas fa-external-link-alt text-xs"></i>
+      </a>
+    </div>
+
+    <!-- Certificate 2 -->
+    <div class="border border-black dark:border-white rounded-xl p-6 hover:shadow-xl transition-shadow duration-300">
+      <a href="https://www.coursera.org/account/accomplishments/verify/LX6J4Q1F16R0" target="_blank">
+        <div class="h-40 bg-gray-100 rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+          <img src="img\uiuxdesigncert.png" alt="UI/UX Design Certificate" class="object-contain h-full w-full hover:scale-105 transition-transform duration-300">
+        </div>
+      </a>
+      <h3 class="text-xl font-bold mb-2">UI/UX Design</h3>
+      <p class="text-gray-700 dark:text-gray-300 mb-4">Gained skills in designing user-friendly, visually appealing, and intuitive digital interfaces.</p>
+      <a href="https://www.coursera.org/account/accomplishments/verify/LX6J4Q1F16R0" target="_blank" class="text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-1">
+        View Certificate <i class="fas fa-external-link-alt text-xs"></i>
+      </a>
+    </div>
+
+    <!-- Certificate 3 -->
+    <div class="border border-black dark:border-white rounded-xl p-6 hover:shadow-xl transition-shadow duration-300">
+      <a href="https://www.coursera.org/account/accomplishments/verify/H7653PELLSPO" target="_blank">
+        <div class="h-40 bg-gray-100 rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+          <img src="img\webdevcert.png" alt="Web Development" class="object-contain h-full w-full hover:scale-105 transition-transform duration-300">
+        </div>
+      </a>
+      <h3 class="text-xl font-bold mb-2">Responsive Website Basics</h3>
+      <p class="text-gray-700 dark:text-gray-300 mb-4">Learned to create mobile-friendly websites that adapt seamlessly across all devices.</p>
+      <a href="https://www.coursera.org/account/accomplishments/verify/H7653PELLSPO" target="_blank" class="text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-1">
+        View Certificate <i class="fas fa-external-link-alt text-xs"></i>
+      </a>
+    </div>
+
+  </div>
+</div>
+
+
+
+  <!-- Contact Section -->
+  <div id="contact" class="w-full px-[8%] py-10 bg-white/20 dark:bg-black/20">
+    <h4 class="text-center mb-2 text-lg">Get In Touch</h4>
+    <h2 class="text-center text-5xl">Contact Me</h2>
+    
+    <div class="flex flex-col lg:flex-row gap-10 mt-16">
+      <!-- Contact Info -->
+      <div class="lg:w-1/3">
+        <div class="space-y-6">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-cyan-500 rounded-full flex items-center justify-center flex-shrink-0">
+              <a href="mailto:abhay2003.jp@gmail.com"><i class="fas fa-envelope text-white"></i></a>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold mb-1">Email</h3>
+              <p class="text-gray-700 dark:text-gray-300">abhay2003.jp@gmail.com</p>
+              <a href="mailto:abhay2003.jp@gmail.com" class="text-cyan-600 dark:text-cyan-400 text-sm hover:underline">Send Message</a>
+            </div>
+          </div>
+          
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
+              <a href="tel:9353784057"><i class="fas fa-phone-alt text-white"></i></a>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold mb-1">Phone</h3>
+              <p class="text-gray-700 dark:text-gray-300">+91 9353784057</p>
+              <a href="tel:9353784057" class="text-cyan-600 dark:text-cyan-400 text-sm hover:underline">Call Now</a>
+            </div>
+          </div>
+          
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0">
+              <a href="https://maps.app.goo.gl/HcBa435vabBiLAdA9"><i class="fas fa-map-marker-alt text-white"></i></a>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold mb-1">Location</h3>
+              <p class="text-gray-700 dark:text-gray-300">Karnataka, India</p>
+              <a href="https://maps.app.goo.gl/HcBa435vabBiLAdA9" target="_blank" class="text-cyan-600 dark:text-cyan-400 text-sm hover:underline">View on Map</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="mt-10">
+          <h3 class="text-xl font-bold mb-4">Follow Me</h3>
+          <div class="flex gap-4">
+            <a href="https://github.com/abhiAbhayj" class="w-10 h-10 bg-gray-200 dark:bg-gray-700 rounded-full flex items-center justify-center hover:bg-cyan-600 dark:hover:bg-cyan-500 transition-colors duration-300">
+              <i class="fab fa-github"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/abhay-j2003" class="w-10 h-10 bg-gray-200 dark:bg-gray-700 rounded-full flex items-center justify-center hover:bg-blue-600  dark:hover:bg-blue-500 transition-colors duration-300">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+
+  <!---contact form-->
+<form action="https://formspree.io/f/mvgewqrb" method="POST" id="contactForm" class="space-y-6">
+  <!-- Your existing inputs (already have name="" attributes) -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div>
+      <label for="name" class="block mb-2 font-medium">Your Name</label>
+      <input type="text" name="name" id="name" required
+             class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500">
+    </div>
+    <div>
+      <label for="email" class="block mb-2 font-medium">Your Email</label>
+      <input type="email" name="email" id="email" required
+             class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500">
+    </div>
+  </div>
+  <div>
+    <label for="subject" class="block mb-2 font-medium">Subject</label>
+    <input type="text" name="subject" id="subject" required
+           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500">
+  </div>
+  <div>
+    <label for="message" class="block mb-2 font-medium">Message</label>
+    <textarea name="message" id="message" rows="5" required
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500"></textarea>
+  </div>
+  <button type="submit" id="submitBtn"
+          class="px-8 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 text-white rounded-full hover:shadow-lg transition-all duration-300 flex items-center gap-2">
+    Send Message <i class="fas fa-paper-plane"></i>
+  </button>
+</form>
+
+      <!-- Keep your success message div as-is -->
+  <div id="successMessage" class="hidden mt-6 p-4 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 rounded-lg">
+  <i class="fas fa-check-circle mr-2"></i> Your message has been sent successfully! I'll get back to you soon.
+    </div>
+  </div>
+  </div>
+  </div>
+  
+  <!-- Footer -->
+<footer class="w-full py-16 px-[8%] bg-gray-200 dark:bg-black border-t border-gray-300 dark:border-gray-800 
+                transition-all duration-500">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
+
+    <!-- Column 1: Logo + Tagline -->
+    <div class="flex flex-col items-center md:items-start text-center md:text-left">
+      <img src="img/mylogo.png" alt="Abhay" class="w-20 h-16 mb-5 object-contain">
+      <p class="text-lg font-medium text-gray-800 dark:text-gray-300">
+        Creating digital experiences through code & design.
+      </p>
+      <p class="text-sm text-gray-600 dark:text-gray-500 mt-2">
+        MCA Student • Web Developer
+      </p>
+    </div>
+
+    <!-- Column 2: Quick Links (Centered) -->
+    <div class="flex flex-col items-center">
+      <h3 class="text-2xl font-bold mb-8 text-gray-900 dark:text-white">Quick Links</h3>
+      <ul class="space-y-4 text-center">
+        <li><a href="#top" class="text-gray-700 dark:text-gray-300 hover:text-cyan-500 transition">Home</a></li>
+        <li><a href="#about" class="text-gray-700 dark:text-gray-300 hover:text-cyan-500 transition">About Me</a></li>
+        <li><a href="#education" class="text-gray-700 dark:text-gray-300 hover:text-cyan-500 transition">Education</a></li>
+        <li><a href="#services" class="text-gray-700 dark:text-gray-300 hover:text-cyan-500 transition">Services</a></li>
+        <li><a href="#projects" class="text-gray-700 dark:text-gray-300 hover:text-cyan-500 transition">Projects</a></li>
+        <li><a href="#contact" class="text-gray-700 dark:text-gray-300 hover:text-cyan-500 font-semibold transition">Contact →</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 3: Social Links + Small Message -->
+    <div class="flex flex-col items-center md:items-end justify-between">
+      <div class="text-center md:text-right">
+        <h3 class="text-2xl font-bold mb-6 text-gray-900 dark:text-white">Let's Connect</h3>
+        <div class="flex gap-6 justify-center md:justify-end mb-8">
+          <a href="https://github.com/abhiAbhayj" target="_blank"
+             class="w-12 h-12 rounded-full bg-gray-200 dark:bg-gray-800 flex items-center justify-center 
+                    hover:bg-cyan-500 hover:text-white transition-all duration-300 shadow-lg">
+            <i class="fab fa-github text-xl"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/abhay-j2003" target="_blank"
+             class="w-12 h-12 rounded-full bg-gray-200 dark:bg-gray-800 flex items-center justify-center 
+                    hover:bg-blue-600 hover:text-white transition-all duration-300 shadow-lg">
+            <i class="fab fa-linkedin-in text-xl"></i>
+          </a>
+        </div>
+        <p class="text-sm text-gray-600 dark:text-gray-400">
+          Open to internships & Jobs
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom Line -->
+  <div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-gray-300 dark:border-gray-700 
+              flex flex-col md:flex-row justify-between items-center text-sm">
+    <p class="text-gray-600 dark:text-gray-400">© 2025 Abhay. All rights reserved.</p>
+    <p class="text-gray-500 dark:text-gray-500 mt-3 md:mt-0">
+      Built with using HTML, Tailwind & JS
+    </p>
+  </div>
+</footer>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
